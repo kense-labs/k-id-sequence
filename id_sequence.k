@@ -1,6 +1,6 @@
 namespace id_sequence;
 import std;
-import .internal.core;
+import .internal.id_sequence_core;
 
 struct IdRange {
     start:    i64 = 0,
@@ -40,5 +40,5 @@ fn reserve_range(seq: Sequence&, count: i64, out: IdRange&) -> i64 {
 }
 
 fn available_ids(seq: Sequence) -> i64 {
-    return core::remaining_ids(seq.next_id, seq.max_id);
+    return id_sequence_core::remaining_ids(seq.next_id, seq.max_id);
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace id_sequence_core;
 import std;
 
 fn remaining_ids(next_id: i64, max_id: i64) -> i64 {

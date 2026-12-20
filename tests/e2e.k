@@ -16,5 +16,11 @@ fn main() {
 
     // 03: zero batch rejected
     assert(id_sequence::reserve_range(seq, 0, r3) == 1);
+
+    // 04: partial-remaining request rejected & available_ids > 0
+    var seq2 = id_sequence::Sequence { next_id: 1, max_id: 10, allocated: 0 };
+    assert(id_sequence::available_ids(seq2) == 10);
+    assert(id_sequence::reserve_range(seq2, 11, r3) == 2);
+    assert(id_sequence::sequence_diagnostic(0) == "ok");
     print("E2E OK");
 }

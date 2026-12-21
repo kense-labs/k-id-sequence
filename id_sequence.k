@@ -14,13 +14,13 @@ struct Sequence {
     allocated: i64 = 0,
 }
 
-fn sequence_diagnostic(rc: i64) -> const u8[:] {
+inline fn sequence_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid batch size or sequence config"; }
     return "sequence range exhausted";
 }
 
-fn reserve_range(seq: Sequence&, count: i64, out: IdRange&) -> i64 {
+inline fn reserve_range(seq: Sequence&, count: i64, out: IdRange&) -> i64 {
     out = IdRange { .. };
     if count < 1 || seq.next_id < 1 || seq.max_id < 1 {
         return 1;
@@ -39,6 +39,6 @@ fn reserve_range(seq: Sequence&, count: i64, out: IdRange&) -> i64 {
     return 0;
 }
 
-fn available_ids(seq: Sequence) -> i64 {
+inline fn available_ids(seq: Sequence) -> i64 {
     return id_sequence_core::remaining_ids(seq.next_id, seq.max_id);
 }

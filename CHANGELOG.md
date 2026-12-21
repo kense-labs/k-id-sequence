@@ -2,6 +2,11 @@
 
 All notable changes to `k-id-sequence` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `next_one`, `is_exhausted`, `peek_next`, `reset_sequence`, and `range_contains` to `id_sequence`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

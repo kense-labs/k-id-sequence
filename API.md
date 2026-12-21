@@ -3,8 +3,14 @@
 建议导入名为 `id_sequence`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-reserve_range(input, options) -> Result
-sequence_diagnostic(error) -> Diagnostic
+reserve_range(seq: Sequence&, count: i64, out: IdRange&) -> i64
+next_one(seq: Sequence&, id_out: i64&) -> i64
+available_ids(seq: Sequence) -> i64
+is_exhausted(seq: Sequence) -> bool
+peek_next(seq: Sequence) -> i64
+reset_sequence(seq: Sequence&, start_id: i64, max_id: i64) -> i64
+range_contains(r: IdRange, id: i64) -> bool
+sequence_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

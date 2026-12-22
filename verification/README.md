@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `8965553a5c5cffbcd64a09fa7ecb42ff325779ab`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c4eae8edbb4a15ea7d6adf79925be8449014aed8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为单调持久化序列批分配器，按 [start, end] 闭区间批量预留互不重叠递增编号，精确耗尽至上限且超限零变更。
-- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 10 个，为假的有 15 个。
+- [独立判据及枚举](model.k) 生成 26 个观察值，期望为真的有 11 个，为假的有 15 个。
 - 输入边界为上限 10 下枚举当前游标 7..11 与批量大小 0..5，核对恰好分配最后一枚编号成功与超上限保持游标不变。
-- 契约文件 SHA-256 为 `220c3a792bf794f784e2f0ddb3ff55554f04f371a84ad07b0b04e3e60dda5fa4`。
+- 契约文件 SHA-256 为 `098da607ff7c325791c6e0225f325f445766d6df0d9ca03fe208e6fa83812c9a`。
 
 ## 结果
 
 ```text
-states: 49 generated, 25 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=24 Evaluate=24
-VERDICT: PASS
 states: 51 generated, 26 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=25 Evaluate=25
+VERDICT: PASS
+states: 53 generated, 27 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=26 Evaluate=26
 VERDICT: PASS
 ```
 

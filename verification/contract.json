@@ -4,5 +4,12 @@
   "mutant": [
     "if count > seq.max_id - seq.next_id + 1",
     "if count >= seq.max_id - seq.next_id + 1"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 25,
+    "previousSource": "8965553a5c5cffbcd64a09fa7ecb42ff325779ab",
+    "preservedRowsSha256": "6a6dbdab62b75969dfb2106c97a1fd0137b0530c03b4e88c5fea4f698c7fc6f6"
+  }
 }
